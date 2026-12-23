@@ -24,6 +24,12 @@ class ButtonsTest(unittest.TestCase):
         self.assertIsNone(buttons.pick_device(devices, "epson2:"))
         self.assertIsNone(buttons.pick_device([]))
 
+    def test_stalled(self):
+        self.assertFalse(buttons.stalled(100.0, 150.0, 120))  # ticking
+        self.assertTrue(buttons.stalled(100.0, 221.0, 120))  # stuck in a SANE call
+        self.assertFalse(buttons.stalled(None, 1000.0, 120))  # paused while action.sh runs
+        self.assertFalse(buttons.stalled(100.0, 1000.0, 0))  # watchdog off
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -57,6 +57,7 @@ Names only, see `.env.example` for defaults and comments.
 |---|---|
 | `SANE_BACKENDS`, `SANE_DEVICE_PREFIX` | SANE backend(s) to load and which device to use |
 | `BUTTONS` | Button option names (`scanimage -A`) |
+| `WATCHDOG_SECONDS` | Exit (and let the restart policy start it again) if the scanner hangs this long; default 120, 0 = off |
 | `ACTION_<BUTTON>` | `consume`, `folder`, `email`, `print` or `none` |
 | `SCAN_MODE`, `SCAN_RESOLUTION`, `SCAN_WIDTH_MM`, `SCAN_HEIGHT_MM`, `PAGE_SIZE` | Scan settings |
 | `FILE_PREFIX` | PDF name: `<prefix>_YYYY-MM-DD_HH.MM.SS.pdf` |
