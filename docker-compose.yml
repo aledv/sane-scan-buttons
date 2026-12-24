@@ -4,13 +4,14 @@ services:
     container_name: scan-buttons
     restart: unless-stopped
     env_file: .env
-    devices:
-      - /dev/bus/usb:/dev/bus/usb
     device_cgroup_rules:
-      - "c 189:* rmw"          # USB devices, so a re-plugged scanner is found again
+      - "c 189:* rmw"          # access to USB devices (major 189)
     environment:
       CUPS_SERVER: /run/cups/cups.sock
     volumes:
+      # a bind mount, not "devices:": devices are copied once at start, so a scanner that drops off
+      # the bus and comes back with a new device number would stay invisible until a restart
+      - /dev/bus/usb:/dev/bus/usb
       - /run/cups/cups.sock:/run/cups/cups.sock     # COPY: print with the host's CUPS
       - ./consume:/consume                          # SCAN: e.g. the Paperless-ngx consume folder
       - ./output:/output                            # PDF:  e.g. a Nextcloud user folder

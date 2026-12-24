@@ -85,6 +85,7 @@ def main() -> int:
     threading.Thread(target=_watchdog, daemon=True).start()
     sane.init()
     dev = name = None
+    missing_logged = False
     last = dict.fromkeys(BUTTONS, 0)
     while True:
         heartbeat = time.monotonic()
@@ -104,8 +105,12 @@ def main() -> int:
                 sane.init()
                 name = pick_device(sane.get_devices(), DEVICE_PREFIX)
                 if not name:
+                    if not missing_logged:
+                        log("scanner not found, waiting for it (in Docker, /dev/bus/usb must be a bind mount)")
+                        missing_logged = True
                     time.sleep(5)
                     continue
+                missing_logged = False
                 dev = sane.open(name)
                 missing = [b for b in BUTTONS if b not in dev.opt]
                 if missing:
